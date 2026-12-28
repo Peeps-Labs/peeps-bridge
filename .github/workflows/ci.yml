@@ -11,7 +11,8 @@ permissions:
 jobs:
   test:
     name: Node ${{ matrix.node }}
-    runs-on: ubuntu-latest
+    # Not `ubuntu-latest` (26.04 now): the pinned Playwright has no browser for it.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
