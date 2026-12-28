@@ -15,7 +15,7 @@ the grant for one session, and runs it.
 ## The command
 
 ```sh
-PEEPS_RUNNER_GRANT=<grant> npx -y @peepsai/bridge@0.1.2 \
+PEEPS_RUNNER_GRANT=<grant> npx -y @peepsai/bridge@0.1.3 \
   --server https://app.peepsai.com \
   --session <session id> \
   --target-url http://localhost:3000 \
@@ -35,7 +35,7 @@ PEEPS_RUNNER_GRANT=<grant> npx -y @peepsai/bridge@0.1.2 \
 While it runs you see one line per action:
 
 ```
-[peeps] peeps-bridge 0.1.2: serving session 6f1c… for https://app.peepsai.com
+[peeps] peeps-bridge 0.1.3: serving session 6f1c… for https://app.peepsai.com
 [peeps] the browser may reach: http://localhost:3000
 [peeps] attached to session 6f1c… (discover); it expires at 2026-10-20T15:45:00.000Z
 [peeps] #1 navigate to http://localhost:3000/ on /

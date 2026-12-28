@@ -148,6 +148,14 @@ export async function startBrowserHost(options: BrowserHostOptions): Promise<Bro
     const launch = (chromiumSandbox: boolean) =>
       chromium.launchPersistentContext(profile, {
         headless: true,
+        // This Playwright's Chromium (147) sets this variable from a pool
+        // thread as it starts, while other threads read the environment. On
+        // Linux that can move the environment under a reader and crash the
+        // browser. With the variable already there, its write replaces it in
+        // place. "1" is the value Chromium sets. Playwright 1.61 (Chromium
+        // 149) and later set it before any other thread starts, so this can
+        // go with that upgrade.
+        env: { ...process.env, FC_FONTATIONS: "1" },
         viewport: VIEWPORT,
         serviceWorkers: "block",
         acceptDownloads: false,

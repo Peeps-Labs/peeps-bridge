@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (2026-12-28)
+
+- Chromium no longer crashes at random as it starts on Linux (`Target page,
+  context or browser has been closed`). The Chromium the runner uses
+  sets `FC_FONTATIONS=1` while its other threads read the environment, which
+  can move the environment under them. The runner now sets it before Chromium
+  starts, to the same value.
+
 ## 0.1.2 (2026-10-23)
 
 - The runner stops when the process that started it exits (PQA-2551). A
