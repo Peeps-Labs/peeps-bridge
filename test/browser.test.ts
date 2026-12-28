@@ -55,6 +55,20 @@ const refOf = (snapshot: string, pattern: RegExp) => {
   return /\[ref=(e\d+)\]/.exec(line)![1]!;
 };
 
+it("starts Chromium with its font variable already set, so it can't crash setting it", { skip: process.platform !== "linux" && "reads /proc" }, () => {
+  const read = (pid: string, file: string) => {
+    try {
+      return fs.readFileSync(`/proc/${pid}/${file}`, "utf8").split("\0");
+    } catch {
+      return []; // Gone since the listing.
+    }
+  };
+  const browsers = fs.readdirSync("/proc").filter((pid) =>
+    /^\d+$/.test(pid) && read(pid, "cmdline").includes(`--user-data-dir=${path.join(host.workspace, "profile")}`));
+  assert.ok(browsers.length > 0, "no Chromium with this runner's profile");
+  for (const pid of browsers) assert.ok(read(pid, "environ").includes("FC_FONTATIONS=1"), `process ${pid} started without it`);
+});
+
 describe("browsing the target", () => {
   it("navigates and inlines the action's snapshot", async () => {
     const text = textOf(await run("browser_navigate", { url: `${sites.appUrl}/` }));
